@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['categoria_id', 'nombre', 'imagen', 'precio', 'stock', 'stock_min', 'activa'])]
+#[Fillable(['categoria_id', 'nombre', 'descripcion', 'imagen', 'precio', 'stock', 'stock_min', 'activa'])]
 class Producto extends Model
 {
     /** @use HasFactory<ProductoFactory> */

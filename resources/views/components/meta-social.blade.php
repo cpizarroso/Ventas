@@ -1,6 +1,6 @@
 @php
-    $tituloSocial = 'CAPIGUARA';
-    $descripcionSocial = 'Sistema de venta para restaurantes de pollos y comida rápida.';
+    $tituloSocial = 'Mundo Mascota';
+    $descripcionSocial = 'Todo para el cuidado y bienestar de tus mascotas. Encuentra alimentos, snacks, accesorios, juguetes, productos de higiene y mucho más para perros y gatos.';
     $imagenSocial = asset('social-preview.png');
 @endphp
 
@@ -15,10 +15,10 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ $tituloSocial }}">
+<meta property="og:image:alt" content="{{ $tituloSocial }} - Productos para mascotas">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $tituloSocial }}">
 <meta name="twitter:description" content="{{ $descripcionSocial }}">
 <meta name="twitter:image" content="{{ $imagenSocial }}">
-<meta name="twitter:image:alt" content="{{ $tituloSocial }}">
+<meta name="twitter:image:alt" content="{{ $tituloSocial }} - Productos para mascotas">

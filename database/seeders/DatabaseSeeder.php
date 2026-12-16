@@ -9,16 +9,15 @@ use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
-    public const NOMBRE_COMERCIAL = 'CAPIGUARA';
+    public const NOMBRE_COMERCIAL = 'MUNDO MASCOTA';
 
-    public const ESLOGAN = 'Sistema de venta para restaurantes de pollos y comida rápida';
+    public const ESLOGAN = 'Todo lo que tu mascota necesita';
 
     /**
      * Prepara el escenario base de forma idempotente.
      *
      * Vacía todas las tablas (excepto migrations) y reinicia su numeración
-     * antes de crear el negocio principal, los usuarios base y el catálogo
-     * inicial del restaurante de pollos.
+     * antes de crear el negocio principal, los usuarios base y el catálogo.
      */
     public function run(): void
     {
@@ -26,23 +25,35 @@ class DatabaseSeeder extends Seeder
 
         Negocio::firstOrCreate(
             ['nombre_comercial' => self::NOMBRE_COMERCIAL],
-            ['eslogan' => self::ESLOGAN, 'logo' => null, 'metodo_pago_predeterminado' => 'efectivo']
+            [
+                'eslogan' => self::ESLOGAN,
+                'logo' => null,
+                'metodo_pago_predeterminado' => 'efectivo',
+            ]
         );
 
         $this->call([
             SuperadminSeeder::class,
-            RestaurantePollosSeeder::class,
-            GaseosaSeeder::class,
+            CategoriaMascotasSeeder::class,
+            ProductoMascotasSeeder::class,
+            PromocionMascotasSeeder::class,
         ]);
     }
 
     /**
      * Borra las filas en orden seguro para las claves foráneas y reinicia los IDs.
+     *
+     * @return void
      */
     private function reiniciarBaseDeDatos(): void
     {
         foreach ($this->tablasParaReiniciar() as $tabla) {
+            if (! Schema::hasTable($tabla)) {
+                continue;
+            }
+
             DB::table($tabla)->delete();
+
             $this->reiniciarNumeracion($tabla);
         }
     }
@@ -74,6 +85,9 @@ class DatabaseSeeder extends Seeder
         ];
     }
 
+    /**
+     * Reinicia la numeración de las tablas.
+     */
     private function reiniciarNumeracion(string $tabla): void
     {
         $driver = DB::connection()->getDriverName();
@@ -85,7 +99,10 @@ class DatabaseSeeder extends Seeder
         }
 
         if ($driver === 'sqlite' && Schema::hasTable('sqlite_sequence')) {
-            DB::statement('DELETE FROM sqlite_sequence WHERE name = ?', [$tabla]);
+            DB::statement(
+                'DELETE FROM sqlite_sequence WHERE name = ?',
+                [$tabla]
+            );
         }
     }
 }
