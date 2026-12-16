@@ -35,8 +35,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SuperadminSeeder::class,
             CategoriaMascotasSeeder::class,
-            ProductoMascotasSeeder::class,
-            PromocionMascotasSeeder::class,
+            ProductoProveedorMascotasSeeder::class,
+            // ProductoMascotasSeeder::class,
+            // PromocionMascotasSeeder::class,
         ]);
     }
 
